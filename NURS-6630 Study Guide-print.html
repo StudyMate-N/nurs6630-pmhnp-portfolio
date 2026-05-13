@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NURS-6630C Psychopharmacology Study Guide — Print</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,500;0,600;1,400;1,500&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    /* Print-optimized overrides */
+    @page {
+      size: letter portrait;
+      margin: 0.6in 0.6in 0.7in;
+    }
+
+    html, body {
+      background: white !important;
+    }
+    body {
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    /* Hide all interactive chrome */
+    .sidebar, .topbar, .review-btn, #tweaks-root,
+    .toc, .progress, .mode-toggle, .search,
+    .review-dot { display: none !important; }
+
+    /* Single-column flow */
+    .app { display: block !important; max-width: 100% !important; }
+    .main { padding: 0 !important; max-width: 100% !important; }
+
+    /* Cover takes its own page */
+    .cover {
+      min-height: 70vh;
+      padding: 24px 0 32px !important;
+      page-break-after: always;
+      break-after: page;
+    }
+    .cover h1 { font-size: 48pt !important; }
+    .cover-sub { font-size: 16pt !important; }
+
+    /* Each numbered section on its own page */
+    .section {
+      page-break-before: always;
+      break-before: page;
+      padding: 12px 0 24px !important;
+      border-bottom: none !important;
+    }
+    #intro { page-break-before: avoid; break-before: avoid; }
+
+    /* Prevent ugly breaks */
+    .tbl-wrap, .callout, .mnemonic-grid, h2, h3,
+    .section-head { page-break-inside: avoid; break-inside: avoid; }
+    h2, h3 { page-break-after: avoid; break-after: avoid; }
+
+    /* Reveal blurred quiz cells (in case user printed quiz mode) */
+    .app[data-quiz="on"] tbody td:not(:first-child) > * {
+      filter: none !important;
+      opacity: 1 !important;
+    }
+    .app[data-quiz="on"] tbody td:not(:first-child)::after {
+      display: none !important;
+    }
+
+    /* Body sizing for print */
+    body { font-size: 10.5pt !important; line-height: 1.5 !important; }
+    .section h2 { font-size: 26pt !important; }
+    h3 { font-size: 14pt !important; margin-top: 18px !important; }
+    p { font-size: 10.5pt !important; max-width: 100% !important; }
+    table { font-size: 9.5pt !important; }
+    thead th { font-size: 8pt !important; padding: 8px 10px 6px !important; }
+    tbody td { padding: 8px 10px !important; }
+    .callout-body { font-size: 10pt !important; }
+    .refs p { font-size: 9pt !important; }
+
+    /* Ensure colored callouts render */
+    .callout, .tbl-wrap, .mnemonic-letter, .pill {
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+  </style>
+  <script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+</head>
+<body data-theme="paper" data-density="cozy">
+  <div id="root"></div>
+
+  <script src="data.js"></script>
+  <script type="text/babel" src="app.jsx"></script>
+
+  <script type="text/babel">
+    // Wait for fonts, React render, then auto-print
+    (async () => {
+      try {
+        if (document.fonts && document.fonts.ready) {
+          await document.fonts.ready;
+        }
+      } catch (e) {}
+      // Let React finish its initial render + IntersectionObserver setup
+      await new Promise(r => setTimeout(r, 800));
+      window.print();
+    })();
+  </script>
+</body>
+</html>
